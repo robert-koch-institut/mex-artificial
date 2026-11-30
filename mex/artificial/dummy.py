@@ -64,7 +64,12 @@ DUMMY_PERSONS: Final[list[DummyEntity]] = [
     ),
     DummyEntity(
         identifier="Q42",
-        synonyms=["Robert Koch", "Koch, Robert", "Q42"],
+        synonyms=[
+            "Robert Koch",
+            "Koch, Robert",
+            "Heinrich Hermann Robert Koch",
+            "Q42",
+        ],
     ),
 ]
 
