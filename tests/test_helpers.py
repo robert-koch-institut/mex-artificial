@@ -146,18 +146,9 @@ def test_write_merged_items(tmp_path: Path) -> None:
 
 def test_create_artificial_mapping_item() -> None:
     item = create_artificial_mapping_item("Person", DEFAULT_LOCALE, 42, 5)
-    assert isinstance(item, PersonMapping)
-    assert item == create_artificial_mapping_item("Person", DEFAULT_LOCALE, 42, 5)
-
-
-def test_dump_mapping_item() -> None:
-    item = create_artificial_mapping_item("Person", DEFAULT_LOCALE, 42, 5)
     output = dump_mapping_item(item)
-    assert not output.startswith("---")
-    assert "\n  - " in output  # list items are indented below their key
-    assert "entityType" not in output
-    assert "null" not in output
-    assert "[]" not in output
+    expected = (TEST_DATA_PATH / "person_mapping.yaml").read_text(encoding="utf-8")
+    assert output == expected
     assert PersonMapping.model_validate(YAML(typ="safe").load(output)) == item
 
 
@@ -358,13 +349,13 @@ def test_anonymize_mapping_invalid_set_values(caplog: pytest.LogCaptureFixture) 
 @pytest.mark.parametrize(
     ("file_name", "expected"),
     [
-        ("Resource_grippeweb-plus.yaml", "Resource"),
+        ("Resource_foo-bar.yaml", "Resource"),
         ("resource.yaml", "Resource"),
         ("access-platform_mock.yaml", "AccessPlatform"),
         ("OrganizationalUnit_foo_bar.yml", "OrganizationalUnit"),
         ("organizational-unit.yaml", "OrganizationalUnit"),
         ("organization_foo.yaml", "Organization"),
-        ("variable-xsystem.yaml", "Variable"),
+        ("variable-foo.yaml", "Variable"),
         ("variable_group_foo.yaml", "VariableGroup"),
         ("variable-group.yaml", "VariableGroup"),
         ("VariableGroup_foo.yaml", "VariableGroup"),
@@ -374,7 +365,7 @@ def test_anonymize_mapping_invalid_set_values(caplog: pytest.LogCaptureFixture) 
         ("resource-series_x.yaml", "ResourceSeries"),
         ("activity_filter.yaml", "Activity"),
         ("variable-group-filter.yml", "VariableGroup"),
-        ("Resource_grippeweb_filter.yaml", "Resource"),
+        ("Resource_foo_filter.yaml", "Resource"),
     ],
 )
 def test_stem_type_from_path(file_name: str, expected: str) -> None:
@@ -521,7 +512,7 @@ def test_anonymize_mapping_references() -> None:
     [
         ("activity_filter.yaml", True),
         ("activity-filter.yaml", True),
-        ("Resource_grippeweb_Filter.yml", True),
+        ("Resource_foo_Filter.yml", True),
         ("activity.yaml", False),
         ("activity_filters.yaml", False),
         ("activityfilter.yaml", False),

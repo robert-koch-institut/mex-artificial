@@ -1,7 +1,3 @@
-import logging
-import sys
-from collections.abc import Generator
-from contextlib import contextmanager
 from pathlib import Path
 from typing import Annotated
 
@@ -38,23 +34,6 @@ Locale = Annotated[
     list[str] | None,
     typer.Option(help="The locale to use for faker.", show_default=DEFAULT_LOCALE),
 ]
-
-
-@contextmanager
-def _log_to_stderr() -> Generator[None, None, None]:
-    """Temporarily send log output to stderr, to keep stdout clean for data."""
-    handlers = [
-        handler
-        for handler in logger.handlers
-        if isinstance(handler, logging.StreamHandler) and handler.stream is sys.stdout
-    ]
-    for handler in handlers:
-        handler.setStream(sys.stderr)
-    try:
-        yield
-    finally:
-        for handler in handlers:
-            handler.setStream(sys.stdout)
 
 
 MAPPING_STEM_TYPES = sorted(m.stemType for m in MAPPING_MODEL_CLASSES)
@@ -154,7 +133,7 @@ def anonymize_command(
             help=(
                 "Mapping or filter YAML file, or folder of such files, to anonymize. "
                 "The stem type is derived from the start of the file name, e.g. "
-                "`Resource_grippeweb-plus.yaml` or `variable-group_foo.yaml`. "
+                "`Resource_foo-bar.yaml` or `variable-group_foo.yaml`. "
                 "Files ending in `_filter` or `-filter` are treated as filters, "
                 "e.g. `activity_filter.yaml`. Folders are searched recursively."
             ),
@@ -205,8 +184,7 @@ def anonymize_command(
     if path and path.is_dir():
         path /= file.name
     try:
-        with _log_to_stderr():
-            output = anonymize_mapping_file(file, locale, seed)
+        output = anonymize_mapping_file(file, locale, seed)
     except ValueError as error:
         raise typer.BadParameter(str(error), param_hint="FILE") from error
     _write_output(output, path)

@@ -61,11 +61,8 @@ def create_faker(
     Faker.seed(seed)
     faker = Faker(locale=locale)
     factories_by_language = {
-        # the first locale for a language wins, e.g. `de_DE` before `de_AT`
         locale_name.split("_")[0]: factory
-        for locale_name, factory in reversed(
-            list(zip(faker.locales, faker.factories, strict=True))
-        )
+        for locale_name, factory in zip(faker.locales, faker.factories, strict=True)
     }
     for factory in faker.factories:
         factory.add_provider(ReferenceProvider(factory))
@@ -266,8 +263,8 @@ def stem_type_from_path(path: PathLike[str]) -> str:
     The file name is split into words at dashes, underscores, dots, spaces and
     camel case humps. The stem type whose name equals the concatenation of the
     leading words is chosen, preferring the longest match. That way,
-    `Resource_grippeweb-plus.yaml`, `access-platform-bla-blup.yaml`,
-    `variable-xsystem.yaml`, `variable_group_foo.yaml` (a variable group) and
+    `Resource_foo-bar.yaml`, `access-platform-bla-blup.yaml`,
+    `variable-foo.yaml`, `variable_group_foo.yaml` (a variable group) and
     `accessplatform.yaml` are all supported.
 
     Raises:

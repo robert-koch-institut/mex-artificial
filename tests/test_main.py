@@ -1,6 +1,4 @@
-import logging
 import re
-import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -12,12 +10,10 @@ from typer import Typer
 from typer.testing import CliRunner, Result
 
 from mex.artificial.main import (
-    _log_to_stderr,
     anonymize_command,
     mapping_command,
     merged_command,
 )
-from mex.common.logging import logger
 from mex.common.models import (
     AccessPlatformMapping,
     AnyMappingModel,
@@ -106,22 +102,6 @@ def test_anonymize_invalid_file(
     in_file = tmp_path / file_name
     in_file.write_text(content, encoding="utf-8")
     assert message in _error_text(_invoke(anonymize_command, in_file, exit_code=2))
-
-
-def test_log_to_stderr(capsys: pytest.CaptureFixture[str]) -> None:
-    handler = logging.StreamHandler(sys.stdout)
-    logger.addHandler(handler)
-    try:
-        with _log_to_stderr():
-            logger.warning("to stderr")
-        logger.warning("to stdout")
-    finally:
-        logger.removeHandler(handler)
-    captured = capsys.readouterr()
-    assert "to stderr" in captured.err
-    assert "to stderr" not in captured.out
-    assert "to stdout" in captured.out
-    assert handler.stream is sys.stdout
 
 
 def test_anonymize_folder(tmp_path: Path) -> None:
