@@ -1,18 +1,3 @@
-"""Dummy persons, organizational units and organizations.
-
-These entities are compiled from the dummy data used throughout the MEx project:
-
-- persons: `mex-extractors/assets/raw-data/ldap/data.ldif.TEMPLATE`,
-  `mex-common/tests/ldap/conftest.py` and `mex-testing` wikidata test data
-- organizational units: `mex-extractors/assets/raw-data/organigram`
-- organizations: `mex-testing/assets/wikidata` and `mex-common/tests/wikidata`
-
-Each entity lists all the ways it could be referred to in a primary source, e.g.
-names, display names, short names, account names, emails or external identifiers.
-These synonyms are used to anonymize `forValues` and `transformValues` of mapping
-fields that reference persons, units or organizations.
-"""
-
 from typing import Final
 
 from mex.artificial.models import DummyEntity

@@ -183,6 +183,10 @@ def test_builder_provider_get_random_field_info(faker: Faker) -> None:
             int,
             [6890],
         ),
+        (
+            Annotated[str, Field(pattern=r"^https://www\.geonames\.org/[0-9]+$")],
+            [],
+        ),
     ],
 )
 def test_builder_provider_field_value(
@@ -359,9 +363,7 @@ def test_text_provider_text(faker: Faker) -> None:
 
 @pytest.mark.parametrize(
     "stem_type",
-    sorted(
-        set(DEFAULT_MODELS) | {"Consent", "Location", "PrimarySource", "ResourceSeries"}
-    ),
+    DEFAULT_MODELS,
 )
 def test_builder_provider_mapping_item(
     faker: Faker, ids_by_type: dict[str, list[str]], stem_type: str

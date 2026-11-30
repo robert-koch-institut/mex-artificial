@@ -152,8 +152,9 @@ class BuilderProvider(PythonFakerProvider):
                 field_info.numerify_patterns,
                 field_info.regex_patterns,
             )
-        if field_info.regex_patterns and field_info.examples:
-            return partial(self.random_element, field_info.examples)
+        if field_info.regex_patterns:
+            # without examples, there is nothing to derive a valid value from
+            return partial(self.random_element, field_info.examples or [None])
         if issubclass(field_info.inner_type, Identifier):
             return partial(
                 self.generator.reference,

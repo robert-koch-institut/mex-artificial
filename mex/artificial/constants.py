@@ -1,4 +1,5 @@
 from mex.common.models import (
+    EXTRACTED_MODEL_CLASSES,
     MEX_PRIMARY_SOURCE_IDENTIFIER_IN_PRIMARY_SOURCE,
     MEX_PRIMARY_SOURCE_STABLE_TARGET_ID,
     ExtractedPrimarySource,
@@ -9,19 +10,7 @@ DEFAULT_LOCALE = [
     "de_DE",
     "en_US",
 ]
-DEFAULT_MODELS = [
-    "AccessPlatform",
-    "Activity",
-    "BibliographicResource",
-    "ContactPoint",
-    "Distribution",
-    "Organization",
-    "OrganizationalUnit",
-    "Person",
-    "Resource",
-    "Variable",
-    "VariableGroup",
-]
+DEFAULT_MODELS: list[str] = sorted(model.stemType for model in EXTRACTED_MODEL_CLASSES)
 DEFAULT_SEED = 0
 DEFAULT_CHATTINESS = 10
 DEFAULT_COUNT = 100
