@@ -11,18 +11,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- update mex-common version dependency and tests
-- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.1.0
-
 ### Deprecated
 
 ### Removed
 
 ### Fixed
 
-- fix linting errors and update according to to mex-common updates
-
 ### Security
+
+## [3.2.1] - 2026-11-30
+
+### Changes
+
+- update mex-common version dependency and tests
+- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.1.0
+
+### Fixed
+
+- fix linting errors and update according to to mex-common updates
 
 ## [3.2.0] - 2026-10-21
 
