@@ -31,7 +31,8 @@ def _invoke(command: Callable[..., None], *args: Any, exit_code: int = 0) -> Res
 
 
 def _error_text(result: Result) -> str:
-    return " ".join(re.sub(r"[│╭╮╰╯─]", " ", result.output).split())
+    plain = re.sub(r"[│╭╮╰╯─]", " ", re.sub(r"\x1b\[[0-9;]*m", "", result.output))
+    return " ".join(plain.split())
 
 
 def _load(path: Path) -> Any:  # noqa: ANN401
