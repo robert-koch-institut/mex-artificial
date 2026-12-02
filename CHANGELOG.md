@@ -17,8 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.1.0
-- update mex-common version dependency and tests
 - update to mex-model 5.3
 - derive default models from mex-common, adding `Consent`, `Location`,
   `PrimarySource` and `ResourceSeries` to the generated items
@@ -34,6 +32,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [3.2.1] - 2026-11-30
+
+### Changes
+
+- update mex-common version dependency and tests
+- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.1.0
+
+### Fixed
+
+- fix linting errors and update according to to mex-common updates
+
 ## [3.2.0] - 2026-10-21
 
 ### Added
@@ -44,13 +53,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- update dependency to mex-common with modelv5.2
+- update dependency to mex-common with model v5.2
 
 ### Fixed
 
 - Lock file maintenance with fixed linting error
 
 ## [3.0.4] - 2026-09-28
+
+### Changes
+
+- Update tooling and lock file
 
 ## [3.0.3] - 2026-09-14
 

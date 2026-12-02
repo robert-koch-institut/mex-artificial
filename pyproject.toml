@@ -1,6 +1,6 @@
 [project]
 name = "mex-artificial"
-version = "3.2.0"
+version = "3.2.1"
 description = "Create artificial data for the MEx project."
 authors = [{ name = "MEx Team", email = "mex@rki.de" }]
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -10,7 +10,7 @@ requires-python = ">=3.11,<3.16"
 dependencies = [
     "annotated-types>=0.8",
     "faker>=40,<41",
-    "mex-common>=3.8,<4",
+    "mex-common>=3.8,<5",
     "pydantic>=2",
     "rich>=15",
     "ruamel-yaml>=0.19.1",
