@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   comments are dropped, `setValues` are replaced with dummy values of the same type
   and shape, and references in `forValues` and `transformValues` are replaced with
   similarly formatted synonyms of dummy persons, units and organizations
+- filters get their `forValues` anonymized based on the extracted
+  field named in `fieldInPrimarySource`
+- anonymized YAML quotes strings that YAML 1.1 parsers read as booleans, numbers
+  or nulls (e.g. `No`) and has no trailing whitespace
 
 ### Changes
 

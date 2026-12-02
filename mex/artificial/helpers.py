@@ -13,6 +13,9 @@ from faker.typing import SeedType
 from pydantic import TypeAdapter, ValidationError
 from rich.progress import track
 from ruamel.yaml import YAML
+from ruamel.yaml.nodes import ScalarNode
+from ruamel.yaml.representer import RoundTripRepresenter
+from ruamel.yaml.resolver import VersionedResolver
 
 from mex.artificial.constants import (
     DEFAULT_CHATTINESS,
@@ -226,16 +229,52 @@ def create_artificial_mapping_item(
     return cast("AnyMappingModel", faker.mapping_item(stem_type, ids_by_type))
 
 
+_YAML_STR_TAG = "tag:yaml.org,2002:str"
+_YAML_1_1_RESOLVER = VersionedResolver(version=(1, 1))
+
+
+def _represent_str(representer: RoundTripRepresenter, value: str) -> ScalarNode:
+    """Represent strings, quoting those that YAML 1.1 parsers read as non-strings.
+
+    ruamel follows YAML 1.2, so it would leave e.g. `No` or `on` unquoted, but
+    YAML 1.1 parsers like PyYAML read them as booleans.
+    """
+    if _YAML_1_1_RESOLVER.resolve(ScalarNode, value, (True, False)) != _YAML_STR_TAG:
+        return representer.represent_scalar(_YAML_STR_TAG, value, style="'")
+    return cast("ScalarNode", representer.represent_str(value))
+
+
+class _YAML11SafeRepresenter(RoundTripRepresenter):
+    """Round-trip representer that quotes strings YAML 1.1 reads as non-strings."""
+
+
+_YAML11SafeRepresenter.add_representer(str, _represent_str)
+
+
+def _strip_trailing_whitespace(text: str) -> str:
+    """Strip whitespace from the end of each line of a dumped YAML string.
+
+    Line folding can leave a space at the end of lines. That space is not part
+    of plain or quoted scalars, so stripping it keeps the loaded data the same.
+    """
+    return "".join(line.rstrip() + "\n" for line in text.splitlines())
+
+
 def dump_yaml(data: object) -> str:
-    """Dump the given data into a formatted YAML string."""
+    """Dump the given data into a formatted YAML string.
+
+    Strings that YAML 1.1 parsers would read as other types are quoted and lines
+    have no trailing whitespace.
+    """
     yaml = YAML()
     yaml.indent(mapping=2, sequence=4, offset=2)
     yaml.default_flow_style = False
     yaml.allow_unicode = True
     yaml.width = 88
+    yaml.Representer = _YAML11SafeRepresenter
 
     stream = StringIO()
-    yaml.dump(data, stream)
+    yaml.dump(data, stream, transform=_strip_trailing_whitespace)
     return stream.getvalue()
 
 
@@ -344,7 +383,46 @@ def referenced_entity_groups(
     ]
 
 
-def anonymize_mapping(  # noqa: C901
+class FieldAnonymizer:
+    """Anonymize source values of the fields of one extracted model.
+
+    Used for mappings and filters alike. The same original value of a field is
+    always replaced with the same synonym.
+    """
+
+    def __init__(
+        self,
+        stem_type: str,
+        locale: LocaleType = DEFAULT_LOCALE,
+        seed: SeedType = DEFAULT_SEED,
+    ) -> None:
+        """Create the faker and look up the extracted model of the stem type."""
+        self.faker = create_faker(locale, seed)
+        self.extracted_class = EXTRACTED_MODEL_CLASSES_BY_NAME[
+            ensure_prefix(stem_type, "Extracted")
+        ]
+        self._synonyms: dict[tuple[str, str], str] = {}
+
+    def references(self, field_name: str, values: Any) -> Any:  # noqa: ANN401
+        """Replace references to persons, units or organizations with synonyms.
+
+        Values of fields that reference none of these are returned as they are.
+        """
+        if not isinstance(values, list) or not (
+            groups := referenced_entity_groups(self.extracted_class, field_name)
+        ):
+            return values
+        return [
+            self._synonyms.setdefault(
+                (field_name, value), self.faker.similar_synonym(value, groups)
+            )
+            if isinstance(value, str)
+            else value
+            for value in values
+        ]
+
+
+def anonymize_mapping(
     raw_mapping: dict[str, Any],
     stem_type: str,
     locale: LocaleType = DEFAULT_LOCALE,
@@ -372,11 +450,10 @@ def anonymize_mapping(  # noqa: C901
     Returns:
         Anonymized copy of the raw mapping
     """
-    faker = create_faker(locale, seed)
+    anonymizer = FieldAnonymizer(stem_type, locale, seed)
+    faker = anonymizer.faker
+    extracted_class = anonymizer.extracted_class
     mapping_class = MAPPING_MODEL_CLASSES_BY_NAME[ensure_postfix(stem_type, "Mapping")]
-    extracted_class = EXTRACTED_MODEL_CLASSES_BY_NAME[
-        ensure_prefix(stem_type, "Extracted")
-    ]
 
     def anonymize_set_values(field_name: str, set_values: Any) -> Any:  # noqa: ANN401
         if set_values is None:
@@ -404,29 +481,12 @@ def anonymize_mapping(  # noqa: C901
             logger.warning("anonymizing setValues of unknown field %s", field_name)
         return faker.anonymous_raw_value(set_values)
 
-    # replace the same original value with the same synonym throughout the file
-    synonyms: dict[tuple[str, str], str] = {}
-
-    def anonymize_references(field_name: str, values: Any) -> Any:  # noqa: ANN401
-        if not isinstance(values, list) or not (
-            groups := referenced_entity_groups(extracted_class, field_name)
-        ):
-            return values
-        return [
-            synonyms.setdefault(
-                (field_name, value), faker.similar_synonym(value, groups)
-            )
-            if isinstance(value, str)
-            else value
-            for value in values
-        ]
-
     def walk(field_name: str, data: Any) -> Any:  # noqa: ANN401
         if isinstance(data, dict):
             return {
                 key: anonymize_set_values(field_name, value)
                 if key == "setValues"
-                else anonymize_references(field_name, value)
+                else anonymizer.references(field_name, value)
                 if key in REFERENCE_VALUE_KEYS
                 else walk(field_name, value)
                 for key, value in data.items()
@@ -448,15 +508,30 @@ def is_filter_path(path: PathLike[str]) -> bool:
     return bool(FILTER_FILE_PATTERN.search(Path(path).stem))
 
 
-def anonymize_filter(raw_filter: dict[str, Any], stem_type: str) -> dict[str, Any]:
-    """Anonymize a raw filter by dropping all comments of its filter fields.
+def anonymize_filter(
+    raw_filter: dict[str, Any],
+    stem_type: str,
+    locale: LocaleType = DEFAULT_LOCALE,
+    seed: SeedType = DEFAULT_SEED,
+) -> dict[str, Any]:
+    """Anonymize a raw filter, as loaded from a filter YAML file.
 
-    Filters have no `setValues`, so everything else is kept as it is. If the filter
-    does not validate against its filter model, e.g. `ActivityFilter`, a warning is
-    logged and the filter is still anonymized.
+    All `comment` keys are removed. The `fieldInPrimarySource` of each filter field
+    is taken as the name of the extracted field it filters, e.g. `contact`. For
+    fields that reference persons, units or organizations, the `forValues` are
+    replaced with synonyms of dummy entities, just like in mappings. Everything
+    else is kept as it is.
+
+    If the filter does not validate against its filter model, e.g. `ActivityFilter`,
+    a warning is logged and the filter is still anonymized.
     """
     filter_class = FILTER_MODEL_CLASSES_BY_NAME[f"{stem_type}Filter"]
+    anonymizer = FieldAnonymizer(stem_type, locale, seed)
     anonymized = cast("dict[str, Any]", _drop_comments(raw_filter))
+    if isinstance(fields := anonymized.get("fields"), list):
+        anonymized["fields"] = [
+            _anonymize_filter_field(anonymizer, field) for field in fields
+        ]
     try:
         filter_class.model_validate(anonymized)
     except ValidationError as error:
@@ -466,6 +541,29 @@ def anonymize_filter(raw_filter: dict[str, Any], stem_type: str) -> dict[str, An
             error.error_count(),
         )
     return anonymized
+
+
+def _anonymize_filter_field(anonymizer: FieldAnonymizer, field: Any) -> Any:  # noqa: ANN401
+    """Anonymize the `forValues` of a single filter field."""
+    if not isinstance(field, dict):
+        return field
+    field_name = field.get("fieldInPrimarySource")
+    if not isinstance(field_name, str):
+        field_name = ""
+    field = dict(field)
+    if isinstance(rules := field.get("filterRules"), list):
+        field["filterRules"] = [
+            {
+                key: anonymizer.references(field_name, value)
+                if key == "forValues"
+                else value
+                for key, value in rule.items()
+            }
+            if isinstance(rule, dict)
+            else rule
+            for rule in rules
+        ]
+    return field
 
 
 def anonymize_mapping_file(
@@ -489,7 +587,7 @@ def anonymize_mapping_file(
         msg = "file does not contain a YAML mapping"
         raise ValueError(msg)  # noqa: TRY004
     if is_filter_path(file):
-        return dump_yaml(anonymize_filter(raw_mapping, stem_type))
+        return dump_yaml(anonymize_filter(raw_mapping, stem_type, locale, seed))
     return dump_yaml(anonymize_mapping(raw_mapping, stem_type, locale, seed))
 
 
