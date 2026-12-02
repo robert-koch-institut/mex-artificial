@@ -9,13 +9,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `mapping` entrypoint to generate an artificial mapping YAML for a given stem type
+- `anonymize` entrypoint to anonymize mapping and filter YAML files or folders:
+  comments are dropped, `setValues` are replaced with dummy values of the same type
+  and shape, and references in `forValues` and `transformValues` are replaced with
+  similarly formatted synonyms of dummy persons, units and organizations
+- filters get their `forValues` anonymized based on the extracted
+  field named in `fieldInPrimarySource`
+- anonymized YAML quotes strings that YAML 1.1 parsers read as booleans, numbers
+  or nulls (e.g. `No`) and has no trailing whitespace
+
 ### Changes
+
+- update to mex-model 5.3
+- derive default models from mex-common, adding `Consent`, `Location`,
+  `PrimarySource` and `ResourceSeries` to the generated items
 
 ### Deprecated
 
 ### Removed
 
 ### Fixed
+
+- fix linting errors and update according to to mex-common updates
+- stop generating invalid values for fields with a pattern but without examples
 
 ### Security
 
@@ -40,13 +57,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- update dependency to mex-common with modelv5.2
+- update dependency to mex-common with model v5.2
 
 ### Fixed
 
 - Lock file maintenance with fixed linting error
 
 ## [3.0.4] - 2026-09-28
+
+### Changes
+
+- Update tooling and lock file
 
 ## [3.0.3] - 2026-09-14
 
