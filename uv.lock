@@ -944,7 +944,7 @@ dev = [
 requires-dist = [
     { name = "annotated-types", specifier = ">=0.8" },
     { name = "faker", specifier = ">=40,<41" },
-    { name = "mex-common", git = "https://github.com/robert-koch-institut/mex-common?branch=feature%2Fmodel-5.3" },
+    { name = "mex-common", git = "https://github.com/robert-koch-institut/mex-common?branch=main" },
     { name = "pydantic", specifier = ">=2" },
     { name = "rich", specifier = ">=15" },
     { name = "ruamel-yaml", specifier = ">=0.19.1" },
@@ -965,8 +965,8 @@ dev = [
 
 [[package]]
 name = "mex-common"
-version = "3.8.0"
-source = { git = "https://github.com/robert-koch-institut/mex-common?branch=feature%2Fmodel-5.3#ab234ac43de8e4844c43b0e13d7bf5217952c34c" }
+version = "4.0.0"
+source = { git = "https://github.com/robert-koch-institut/mex-common?branch=main#010b7499d60f569fbc5471495b5ebb321415d663" }
 dependencies = [
     { name = "backoff" },
     { name = "click" },

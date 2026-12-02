@@ -142,4 +142,4 @@ packages = ["mex"]
 packages = ["mex"]
 
 [tool.uv.sources]
-mex-common = { git = "https://github.com/robert-koch-institut/mex-common", branch = "feature/model-5.3" }
+mex-common = { git = "https://github.com/robert-koch-institut/mex-common", branch = "main" }
