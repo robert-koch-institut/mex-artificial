@@ -61,50 +61,54 @@ from mex.common.types import (
 from mex.common.utils import ensure_list
 
 
-def _strip_optional(annotation: Any) -> Any:  # noqa: ANN401
-    """Unwrap `X | None` into `X`, leave all other annotations untouched."""
-    if get_origin(annotation) in (Union, UnionType):
-        args = [arg for arg in get_args(annotation) if arg is not NoneType]
-        if len(args) == 1:
-            return args[0]
-    return annotation
-
-
-def _contains_type_var(annotation: Any) -> bool:  # noqa: ANN401
-    """Check whether the annotation is or contains an unbound type variable."""
-    if isinstance(annotation, TypeVar):
-        return True
-    return any(_contains_type_var(arg) for arg in get_args(annotation))
-
-
-def _leaf_field_info(field: FieldInfo) -> RandomFieldInfo:
-    """Build the field info for a field without any type arguments."""
-    return RandomFieldInfo(
-        inner_type=field.annotation,
-        numerify_patterns=[
-            re.sub(r"[0-9]", "#", e)
-            for e in ensure_list(field.examples)
-            if isinstance(e, str) and not any(char in e for char in "#%$!@")
-        ],
-        regex_patterns=[m.pattern for m in field.metadata if hasattr(m, "pattern")],
-        examples=ensure_list(field.examples),
-    )
-
-
-def get_all_field_infos(field: FieldInfo) -> list[RandomFieldInfo]:
-    """Return the field infos for all types a field can hold, unpacking unions."""
-    if args := get_args(field.annotation):
-        return [
-            info
-            for type_ in args
-            if type_ is not NoneType
-            for info in get_all_field_infos(field.from_annotation(type_))
-        ]
-    return [_leaf_field_info(field)]
-
-
 class BuilderProvider(PythonFakerProvider):
     """Faker provider that deals with interpreting pydantic model fields."""
+
+    @staticmethod
+    def _strip_optional(annotation: Any) -> Any:  # noqa: ANN401
+        """Unwrap `X | None` into `X`, leave all other annotations untouched."""
+        if get_origin(annotation) in (Union, UnionType):
+            args = [arg for arg in get_args(annotation) if arg is not NoneType]
+            if len(args) == 1:
+                return args[0]
+        return annotation
+
+    @staticmethod
+    def _contains_type_var(annotation: Any) -> bool:  # noqa: ANN401
+        """Check whether the annotation is or contains an unbound type variable."""
+        if isinstance(annotation, TypeVar):
+            return True
+        return any(
+            BuilderProvider._contains_type_var(arg) for arg in get_args(annotation)
+        )
+
+    @staticmethod
+    def _leaf_field_info(field: FieldInfo) -> RandomFieldInfo:
+        """Build the field info for a field without any type arguments."""
+        return RandomFieldInfo(
+            inner_type=field.annotation,
+            numerify_patterns=[
+                re.sub(r"[0-9]", "#", e)
+                for e in ensure_list(field.examples)
+                if isinstance(e, str) and not any(char in e for char in "#%$!@")
+            ],
+            regex_patterns=[m.pattern for m in field.metadata if hasattr(m, "pattern")],
+            examples=ensure_list(field.examples),
+        )
+
+    @staticmethod
+    def get_all_field_infos(field: FieldInfo) -> list[RandomFieldInfo]:
+        """Return the field infos for all types a field can hold, unpacking unions."""
+        if args := get_args(field.annotation):
+            return [
+                info
+                for type_ in args
+                if type_ is not NoneType
+                for info in BuilderProvider.get_all_field_infos(
+                    field.from_annotation(type_)
+                )
+            ]
+        return [BuilderProvider._leaf_field_info(field)]
 
     def min_max_for_field(self, field: FieldInfo) -> tuple[int, int]:
         """Return a min and max item count for a field."""
@@ -138,7 +142,7 @@ class BuilderProvider(PythonFakerProvider):
                     if type_ is not type(None)
                 ]
             )
-        return _leaf_field_info(field)
+        return self._leaf_field_info(field)
 
     def field_value_factory(  # noqa: PLR0911
         self,
@@ -259,11 +263,11 @@ class BuilderProvider(PythonFakerProvider):
         Returns:
             Raw value for the field, or `None` if no value could be generated
         """
-        annotation = _strip_optional(mapping_field.annotation)
+        annotation = self._strip_optional(mapping_field.annotation)
         if item_type := getattr(get_origin(annotation), "_item_type", None):
             # `MappingFieldList[list[X]]` vs `MappingFieldList[X]`, nested mapping
             # lists are still parametrized with a type variable though
-            if not _contains_type_var(value_type := get_args(annotation)[0]):
+            if not self._contains_type_var(value_type := get_args(annotation)[0]):
                 is_list = get_origin(value_type) is list
             min_items = next(
                 (m.min_length for m in mapping_field.metadata if isinstance(m, MinLen)),
@@ -277,7 +281,7 @@ class BuilderProvider(PythonFakerProvider):
                     self.pyint(min_items, min_items + DEFAULT_MAPPING_EXTRA_ITEMS)
                 )
             ]
-        if _contains_type_var(annotation):
+        if self._contains_type_var(annotation):
             values = self.field_value(extracted_field, ids_by_type)
             if is_list:
                 return values or None
@@ -648,77 +652,77 @@ class NumerifyPatternsProvider(PythonFakerProvider):
         return None
 
 
-def _given_language(original: Text | Link, raw: Any) -> str | None:  # noqa: ANN401
-    """Return the language code given for a text or link before validation."""
-    if raw is None:
-        language = original.language
-    elif isinstance(raw, dict):
-        language = raw.get("language")
-    else:  # e.g. plain strings as shorthand for texts
-        language = None
-    if isinstance(language, Enum):
-        return str(language.value)
-    return language if isinstance(language, str) else None
-
-
 _LETTER = r"[^\W\d_]"
-
-
-def format_shape(value: str, *, collapse: bool = False) -> str:
-    """Return the format of a string, e.g. `FG 99` becomes `AA 99`.
-
-    Upper case letters become `A`, lower case letters `a`, digits become `9` and
-    all other characters are kept. When `collapse` is set, letter case is ignored
-    and runs of the same character are reduced to one, e.g. `FG 99` becomes `a 9`.
-    """
-    shape = re.sub(r"\d", "9", value)
-    if collapse:
-        shape = re.sub(_LETTER, "a", shape)
-        return re.sub(r"(.)\1+", r"\1", shape)
-    return "".join(
-        ("A" if char.isupper() else "a") if re.match(_LETTER, char) else char
-        for char in shape
-    )
-
-
-def format_similarity(value: str, other: str) -> float:
-    """Score how similarly two strings are formatted, from 0 to 3.5.
-
-    The score mostly compares the collapsed formats, then the full formats while
-    ignoring letter case, and to a lesser degree the letter case.
-    """
-    collapsed, caseless, cased = (
-        SequenceMatcher(None, shape(value), shape(other)).ratio()
-        for shape in (
-            partial(format_shape, collapse=True),
-            lambda v: format_shape(v).replace("A", "a"),
-            format_shape,
-        )
-    )
-    return 2 * collapsed + caseless + cased / 2
-
-
-def adapt_format(value: str, original: str) -> str:
-    """Adapt the letter case and letter-digit spacing of a value to an original.
-
-    E.g. adapting `C1` to the format of `fg 31` returns `c 1`.
-    """
-    letters = re.findall(_LETTER, original)
-    if letters and original == original.lower():
-        value = value.lower()
-    elif len(letters) > 1 and original == original.upper():
-        value = value.upper()
-    spaced = re.search(rf"{_LETTER} \d", original)
-    joined = re.search(rf"{_LETTER}\d", original)
-    if spaced and not joined:
-        value = re.sub(rf"({_LETTER})(\d)", r"\1 \2", value)
-    elif joined and not spaced:
-        value = re.sub(rf"({_LETTER}) (\d)", r"\1\2", value)
-    return value
 
 
 class AnonymizationProvider(PythonFakerProvider):
     """Faker provider that replaces values with dummy values of the same shape."""
+
+    @staticmethod
+    def _given_language(original: Text | Link, raw: Any) -> str | None:  # noqa: ANN401
+        """Return the language code given for a text or link before validation."""
+        if raw is None:
+            language = original.language
+        elif isinstance(raw, dict):
+            language = raw.get("language")
+        else:  # e.g. plain strings as shorthand for texts
+            language = None
+        if isinstance(language, Enum):
+            return str(language.value)
+        return language if isinstance(language, str) else None
+
+    @staticmethod
+    def format_shape(value: str, *, collapse: bool = False) -> str:
+        """Return the format of a string, e.g. `FG 99` becomes `AA 99`.
+
+        Upper case letters become `A`, lower case letters `a`, digits become `9` and
+        all other characters are kept. When `collapse` is set, letter case is ignored
+        and runs of the same character are reduced to one, e.g. `FG 99` becomes `a 9`.
+        """
+        shape = re.sub(r"\d", "9", value)
+        if collapse:
+            shape = re.sub(_LETTER, "a", shape)
+            return re.sub(r"(.)\1+", r"\1", shape)
+        return "".join(
+            ("A" if char.isupper() else "a") if re.match(_LETTER, char) else char
+            for char in shape
+        )
+
+    @staticmethod
+    def format_similarity(value: str, other: str) -> float:
+        """Score how similarly two strings are formatted, from 0 to 3.5.
+
+        The score mostly compares the collapsed formats, then the full formats while
+        ignoring letter case, and to a lesser degree the letter case.
+        """
+        collapsed, caseless, cased = (
+            SequenceMatcher(None, shape(value), shape(other)).ratio()
+            for shape in (
+                partial(AnonymizationProvider.format_shape, collapse=True),
+                lambda v: AnonymizationProvider.format_shape(v).replace("A", "a"),
+                AnonymizationProvider.format_shape,
+            )
+        )
+        return 2 * collapsed + caseless + cased / 2
+
+    @staticmethod
+    def adapt_format(value: str, original: str) -> str:
+        """Adapt the letter case and letter-digit spacing of a value to an original.
+
+        E.g. adapting `C1` to the format of `fg 31` returns `c 1`.
+        """
+        letters = re.findall(_LETTER, original)
+        if letters and original == original.lower():
+            value = value.lower()
+        elif len(letters) > 1 and original == original.upper():
+            value = value.upper()
+        spaced = re.search(rf"{_LETTER} \d", original)
+        joined = re.search(rf"{_LETTER}\d", original)
+        if spaced and not joined:
+            value = re.sub(rf"({_LETTER})(\d)", r"\1 \2", value)
+        elif joined and not spaced:
+            value = re.sub(rf"({_LETTER}) (\d)", r"\1\2", value)
+        return value
 
     def __init__(
         self,
@@ -816,7 +820,7 @@ class AnonymizationProvider(PythonFakerProvider):
                 for item, raw_item in zip(original, raw_items, strict=True)
             ]
         if isinstance(original, Text | Link):
-            language = _given_language(original, raw)
+            language = self._given_language(original, raw)
             if isinstance(original, Text):
                 return Text(
                     value=self.similar_text(original.value, language),
@@ -900,7 +904,7 @@ class AnonymizationProvider(PythonFakerProvider):
         """
 
         def score(entity: DummyEntity) -> float:
-            return max(format_similarity(original, s) for s in entity.synonyms)
+            return max(self.format_similarity(original, s) for s in entity.synonyms)
 
         group = max(
             self.random_sample(entity_groups, len(entity_groups)),
@@ -915,6 +919,7 @@ class AnonymizationProvider(PythonFakerProvider):
         ]
         entity: DummyEntity = self.random_element(candidates)
         synonym = max(
-            entity.synonyms, key=lambda synonym: format_similarity(original, synonym)
+            entity.synonyms,
+            key=lambda synonym: self.format_similarity(original, synonym),
         )
-        return adapt_format(synonym, original)
+        return self.adapt_format(synonym, original)

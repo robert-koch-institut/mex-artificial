@@ -36,7 +36,6 @@ from mex.artificial.provider import (
     ReferenceProvider,
     TemporalEntityProvider,
     TextProvider,
-    get_all_field_infos,
 )
 from mex.artificial.types import LocaleType
 from mex.common.logging import logger
@@ -372,7 +371,9 @@ def referenced_entity_groups(
     """
     if not (field := extracted_class.model_fields.get(field_name)):
         return []
-    inner_types = [info.inner_type for info in get_all_field_infos(field)]
+    inner_types = [
+        info.inner_type for info in BuilderProvider.get_all_field_infos(field)
+    ]
     return [
         entities
         for identifier_class, entities in DUMMY_ENTITIES_BY_IDENTIFIER_CLASS.items()
@@ -471,7 +472,9 @@ def anonymize_mapping(
                 logger.warning("anonymizing invalid setValues of %s", field_name)
             else:
                 dummy = faker.anonymous_value(
-                    typed, get_all_field_infos(extracted_field), set_values
+                    typed,
+                    BuilderProvider.get_all_field_infos(extracted_field),
+                    set_values,
                 )
                 return _match_shape(
                     adapter.dump_python(dummy, mode="json", exclude_none=True),

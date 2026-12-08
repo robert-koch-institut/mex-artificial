@@ -18,12 +18,7 @@ from mex.artificial.dummy import (
 )
 from mex.artificial.helpers import create_faker
 from mex.artificial.models import RandomFieldInfo
-from mex.artificial.provider import (
-    BuilderProvider,
-    adapt_format,
-    format_shape,
-    format_similarity,
-)
+from mex.artificial.provider import AnonymizationProvider, BuilderProvider
 from mex.common.models import MappingRule
 from mex.common.types import (
     APIType,
@@ -585,14 +580,18 @@ def test_anonymization_provider_anonymous_raw_value_language() -> None:
     ],
 )
 def test_format_shape(value: str, collapsed: str, full: str) -> None:
-    assert format_shape(value, collapse=True) == collapsed
-    assert format_shape(value) == full
+    assert AnonymizationProvider.format_shape(value, collapse=True) == collapsed
+    assert AnonymizationProvider.format_shape(value) == full
 
 
 def test_format_similarity() -> None:
-    assert format_similarity("fg 31", "FG 99") > format_similarity("fg 31", "C1")
-    assert format_similarity("fg 31", "C1") > format_similarity("fg 31", "child-unit")
-    assert format_similarity("a@b.c", "x@y.z") == 3.5
+    assert AnonymizationProvider.format_similarity(
+        "fg 31", "FG 99"
+    ) > AnonymizationProvider.format_similarity("fg 31", "C1")
+    assert AnonymizationProvider.format_similarity(
+        "fg 31", "C1"
+    ) > AnonymizationProvider.format_similarity("fg 31", "child-unit")
+    assert AnonymizationProvider.format_similarity("a@b.c", "x@y.z") == 3.5
 
 
 @pytest.mark.parametrize(
@@ -606,7 +605,7 @@ def test_format_similarity() -> None:
     ],
 )
 def test_adapt_format(value: str, original: str, expected: str) -> None:
-    assert adapt_format(value, original) == expected
+    assert AnonymizationProvider.adapt_format(value, original) == expected
 
 
 def test_anonymization_provider_similar_synonym(faker: Faker) -> None:
