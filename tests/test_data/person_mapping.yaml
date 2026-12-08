@@ -1,0 +1,90 @@
+hadPrimarySource:
+  - fieldInPrimarySource: drehen
+    mappingRules:
+      - forValues:
+          - draußen
+          - Abend öffnen
+        setValues: bFQoRhcVH5DIno
+        transformValues:
+          - zehn sich Stein
+          - rund sehen Leben
+        rule: Geburtstag
+        exampleOutputs: bFQoRhcVH5DIAH
+      - transformValues:
+          - Bauer baden
+          - las letzte wichtig
+          - dir Bauer zeigen
+        exampleOutputs: bFQoRhcVH5DJr4
+identifierInPrimarySource:
+  - locationInPrimarySource: dann Woche
+    mappingRules:
+      - transformValues:
+          - ins
+          - natürlich möglich machen
+          - wirklich fressen
+        rule: See gern Feuer
+        exampleOutputs: '751079'
+fullName:
+  - fieldInPrimarySource: spielen darin das
+    mappingRules:
+      - forValues:
+          - wahr nun ja
+          - Winter
+      - forValues:
+          - Hunger scheinen
+          - heraus kann weit
+          - klein dann Fisch
+        setValues:
+          - Monat fehlen nein
+        transformValues:
+          - schwimmen
+        exampleOutputs:
+          - beißen Loch
+      - forValues:
+          - leben Essen Mensch
+          - seit
+        exampleOutputs:
+          - braun
+          - jung halten ja
+  - examplesInPrimarySource:
+      - zwischen rechnen Brief
+      - hören
+      - glücklich Tante vom
+    mappingRules:
+      - forValues:
+          - mehr
+        transformValues:
+          - fährt
+          - Flasche Wald
+        rule: Tisch vom
+    comment: rennen
+orcidId:
+  - fieldInPrimarySource: wird
+    locationInPrimarySource: warten
+    examplesInPrimarySource:
+      - dir kann
+      - schwer gehen nämlich
+    mappingRules:
+      - setValues:
+          - https://orcid.org/1182-4493-5348-740X
+        transformValues:
+          - und Fußball
+          - Abend
+          - springen dauern
+        exampleOutputs:
+          - https://orcid.org/8011-2805-9826-2045
+          - https://orcid.org/3315-8692-3226-025X
+          - https://orcid.org/4216-0733-7543-3036
+          - https://orcid.org/1458-6850-1429-4019
+          - https://orcid.org/5698-1693-4060-8835
+          - https://orcid.org/5951-4846-5648-2366
+          - https://orcid.org/9946-8044-3699-5777
+      - setValues:
+          - https://orcid.org/4895-1343-3200-3791
+          - https://orcid.org/9367-6320-1632-8708
+        transformValues:
+          - dazu Teller
+      - rule: nämlich treffen
+  - mappingRules:
+      - rule: vergessen
+    comment: leben Oma Feuer
