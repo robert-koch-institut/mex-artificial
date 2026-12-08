@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   field named in `fieldInPrimarySource`
 - anonymized YAML quotes strings that YAML 1.1 parsers read as booleans, numbers
   or nulls (e.g. `No`) and has no trailing whitespace
+- docker image ships the `mapping` and `anonymize` entrypoints, too
+  (e.g. `docker run --entrypoint anonymize ...`)
 
 ### Changes
 
@@ -29,9 +31,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- BREAKING: removed `mex.artificial.main.main` and renamed
+  `mex.artificial.main.artificial` to `merged_command`, the `artificial` script now
+  points to `mex.artificial.main:merged`
+
 ### Fixed
 
-- fix linting errors and update according to to mex-common updates
+- fix linting errors and update according to mex-common updates
 - stop generating invalid values for fields with a pattern but without examples
 
 ### Security
