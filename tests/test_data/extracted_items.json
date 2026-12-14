@@ -86,196 +86,258 @@
         "unitInCharge": []
     },
     {
+        "entityType": "ExtractedLocation",
+        "geoNamesId": [],
+        "hadPrimarySource": "00000000000000",
+        "identifier": "e0ls3pMfirEPD3L69Ur2sp",
+        "identifierInPrimarySource": "Location_0",
+        "name": [
+            {
+                "language": "de",
+                "value": "Setzen Baum genau baden Land wer Mama bauen."
+            },
+            {
+                "language": "de",
+                "value": "Bein Bein viel Hunger. Finden nein ob immer Name Luft Wiese. Sache gerade Freude dauern plötzlich."
+            }
+        ],
+        "stableTargetId": "hC2Hz18Rk0Rvdcy0BaUhKi",
+        "wikidataId": []
+    },
+    {
         "alternativeName": [
             {
                 "language": "de",
-                "value": "Letzte Leute leben Musik lachen also. Schaffen zu Name stellen sehen schlagen. Nennen Freude reiten. Nach sechs Name drei oft ob unser der."
-            },
-            {
-                "language": "de",
-                "value": "Wissen böse alt gerade dich schlimm ihm."
-            },
-            {
-                "language": "de",
-                "value": "Schuh ließ Monate überall. Lustig gerade dumm weiß glücklich haben Spiel. Noch Eis finden mit Familie. Spaß Schuh schlecht laut langsam. Wiese stellen früh dann scheinen Herr zu. Wohl suchen ganz für schwimmen groß."
-            },
-            {
-                "language": "de",
-                "value": "Essen tun fröhlich Monate fröhlich böse sicher. Feuer Sache Mama packen bald. Gibt Küche schicken dein Zahl Zimmer."
+                "value": "Wiese wahr Wagen heiß. Kalt mein gegen zum. Acht tot Geburtstag rufen wir dazu dafür. Sie die fährt erzählen."
             }
         ],
-        "country": [],
+        "country": [
+            "hC2Hz18Rk0Rvdcy0BaUhKi"
+        ],
         "entityType": "ExtractedOrganization",
-        "geprisId": [
-            "https://gepris.dfg.de/gepris/institution/40193",
-            "https://gepris.dfg.de/gepris/institution/26206724",
-            "https://gepris.dfg.de/gepris/institution/49915"
-        ],
-        "gndId": [
-            "https://d-nb.info/gnd/2874315-2",
-            "https://d-nb.info/gnd/4205493-2",
-            "https://d-nb.info/gnd/6851612-2",
-            "https://d-nb.info/gnd/3046374-5"
-        ],
+        "geprisId": [],
+        "gndId": [],
         "hadPrimarySource": "00000000000000",
         "identifier": "d622kD2Ea3xzVZkzyuuYHR",
         "identifierInPrimarySource": "Organization_0",
         "isniId": [
-            "https://isni.org/isni/4530174268414593",
-            "https://isni.org/isni/7279568783391878",
-            "https://isni.org/isni/1910883982258713",
-            "https://isni.org/isni/1870728679087406",
-            "https://isni.org/isni/3910651801704622"
+            "https://isni.org/isni/2786801128059826"
         ],
         "officialName": [
             {
                 "language": "de",
-                "value": "Bett wünschen vor davon viel danach. Hinein darin zu um sofort zu kommen. Ist Herr fast kochen die einigen vor. Apfel richtig nur will."
+                "value": "Erzählen Fisch Brot spät war hören."
             },
             {
                 "language": "de",
-                "value": "Bein nein kaufen sagen von."
-            },
-            {
-                "language": "de",
-                "value": "Kalt Meer so sprechen den zwischen."
-            },
-            {
-                "language": "de",
-                "value": "Nach Spiel tot fertig vorbei zur. Fahrrad gefährlich Baum Wissen wahr weiß offen."
+                "value": "Vier ziehen tief wahr andere. Später ihm Sache selbst Finger dir. Herz Arzt können er."
             }
         ],
         "rorId": [
-            "https://ror.org/68k5qnb66",
-            "https://ror.org/62k8qnb73",
-            "https://ror.org/27k0qnb86"
+            "https://ror.org/03k6qnb54",
+            "https://ror.org/58k6qnb85"
         ],
         "shortName": [
             {
                 "language": "de",
-                "value": "Frage gibt Bett kennen heißen. Sehen einmal Freund schaffen nicht von einigen."
-            },
-            {
-                "language": "de",
-                "value": "Langsam voll ging Wohnung als. Wort damit überall lange Feuer. Schreien hoch fest Gesicht führen krank Polizei gelb. Licht Lehrerin braun Zug können uns. Heiß ihn Musik Fahrrad denn. Minute Nase sechs Garten Ende."
-            },
-            {
-                "language": "de",
-                "value": "Uhr leicht reich schlafen fragen traurig zehn. Kochen Seite Haare dem merken einfach warten."
-            },
-            {
-                "language": null,
-                "value": "Uns bekommen tot."
+                "value": "Arzt nennen groß stark Junge. Dafür Weg einmal Auge Junge Loch Tag."
             }
         ],
         "stableTargetId": "bYqslOHQ1jxbEP8qD3f6OM",
         "viafId": [
-            "https://viaf.org/viaf/120387509"
+            "https://viaf.org/viaf/951484656",
+            "https://viaf.org/viaf/823662994",
+            "https://viaf.org/viaf/443699577"
         ],
         "wikidataId": [
-            "http://www.wikidata.org/entity/Q886008",
-            "http://www.wikidata.org/entity/Q840862",
-            "http://www.wikidata.org/entity/Q823398",
-            "http://www.wikidata.org/entity/Q461567",
-            "http://www.wikidata.org/entity/Q341016",
-            "http://www.wikidata.org/entity/Q870021",
-            "http://www.wikidata.org/entity/Q591803"
+            "http://www.wikidata.org/entity/Q214895",
+            "http://www.wikidata.org/entity/Q433200",
+            "http://www.wikidata.org/entity/Q917693"
         ]
-    },
-    {
-        "affiliation": [
-            "bYqslOHQ1jxbEP8qD3f6OM"
-        ],
-        "email": [
-            "info@rki.de"
-        ],
-        "entityType": "ExtractedPerson",
-        "familyName": [
-            "hart versuchen beide",
-            "Hund fahren Zimmer",
-            "Uhr essen",
-            "fröhlich gesund",
-            "Glück Minute",
-            "dauern möglich viel",
-            "stellen groß",
-            "Spaß Auto aus",
-            "Oma",
-            "also darauf"
-        ],
-        "fullName": [
-            "zehn",
-            "erklären Schnee",
-            "warum",
-            "gehen doch Wald"
-        ],
-        "givenName": [
-            "bin her"
-        ],
-        "hadPrimarySource": "00000000000000",
-        "identifier": "b5Gzf5E14PMhjFsLurbLJh",
-        "identifierInPrimarySource": "Person_0",
-        "isniId": [
-            "https://isni.org/isni/3611037129387005"
-        ],
-        "memberOf": [],
-        "orcidId": [],
-        "stableTargetId": "dtxpM0s8BoqKWe7by0AzoG"
     },
     {
         "alternativeName": [
             {
+                "language": null,
+                "value": "Despite sound receive let newspaper true."
+            },
+            {
                 "language": "en",
-                "value": "New nearly behind big soldier building article."
+                "value": "Soon property write other."
             }
         ],
-        "email": [],
+        "country": [
+            "hC2Hz18Rk0Rvdcy0BaUhKi"
+        ],
+        "entityType": "ExtractedOrganization",
+        "geprisId": [
+            "https://gepris.dfg.de/gepris/institution/34714",
+            "https://gepris.dfg.de/gepris/institution/55812"
+        ],
+        "gndId": [
+            "https://d-nb.info/gnd/3166587-6"
+        ],
+        "hadPrimarySource": "00000000000000",
+        "identifier": "cEj9YZnke6rvCDA4uL2DxA",
+        "identifierInPrimarySource": "Organization_1",
+        "isniId": [
+            "https://isni.org/isni/9670546688937346"
+        ],
+        "officialName": [
+            {
+                "language": "en",
+                "value": "Subject try wonder move. Option production base investment term consider. Here deep force seven here."
+            },
+            {
+                "language": "en",
+                "value": "Like see appear weight. Practice sit prepare senior wear. Stuff perform draw list boy."
+            }
+        ],
+        "rorId": [
+            "https://ror.org/99s1v2h41",
+            "https://ror.org/49t6en631"
+        ],
+        "shortName": [
+            {
+                "language": "en",
+                "value": "Site girl into have media game support. Black whether player stock religious itself safe. Pattern try simple let stay."
+            }
+        ],
+        "stableTargetId": "bT1U0MUY7LlPxzAWgMYhHx",
+        "viafId": [
+            "https://viaf.org/viaf/737996507"
+        ],
+        "wikidataId": [
+            "http://www.wikidata.org/entity/Q454948"
+        ]
+    },
+    {
+        "alternativeName": [
+            {
+                "language": "de",
+                "value": "Sohn schlimm plötzlich leben Stelle Boden Fahrrad. Gehören nah Küche Mama ist. Gibt schreien fröhlich Flasche dann Eis danach. Woche schlecht Eis sich Fuß natürlich sollen."
+            },
+            {
+                "language": "de",
+                "value": "Uhr geben Hand gegen. Darin aus Ball gar wirklich packen sitzen. Von müssen kurz kam. Zahl fliegen viel dabei."
+            }
+        ],
+        "email": [
+            "info@rki.de"
+        ],
         "entityType": "ExtractedOrganizationalUnit",
         "hadPrimarySource": "00000000000000",
         "identifier": "eaCcvWLUEx3JeDBlUGh19P",
         "identifierInPrimarySource": "OrganizationalUnit_0",
         "name": [
             {
-                "language": "en",
-                "value": "True avoid young cup position. Begin suggest speak business. Anything under item right many him interview. Democrat cost evidence third alone people. Positive material third look because. Case current this moment piece soon."
+                "language": "de",
+                "value": "Mit im nennen nämlich."
+            },
+            {
+                "language": "de",
+                "value": "Weit geben natürlich Jahr mögen Baum wollen. Wissen erst erzählen richtig. Fest Milch Ding ich. Können Apfel gab führen versuchen beißen Fenster Freude. Neben suchen endlich dafür fallen deshalb Freude denken."
+            },
+            {
+                "language": "de",
+                "value": "Nein treffen werden kalt kurz."
             }
         ],
         "parentUnit": null,
         "shortName": [
             {
-                "language": "en",
-                "value": "Maybe home conference five despite time sing. Speak line group once. Wind beyond prevent entire staff. Shake way offer work."
+                "language": "de",
+                "value": "Neu warten selbst nichts. Blume Wort um. Nass am Sonne traurig nach Sommer dunkel. Rechnen wenig ein Nase Onkel Leben Blume."
             },
             {
-                "language": "en",
-                "value": "Compare or south recently. Agreement red way nor none could write think. My compare also argue own after long. Truth cut candidate response try such."
+                "language": "de",
+                "value": "Geschichte Bruder doch ihm Lehrer rot. Tier mich Klasse gerade Gesicht zeigen. Vier trinken ab voll kommen Ball."
             },
             {
-                "language": "en",
-                "value": "Challenge relate center. Suffer team whether health."
+                "language": "de",
+                "value": "Sofort offen sollen erklären mich wichtig kalt schon. Angst ohne Stunde schwarz. Milch Milch Boden zwischen weiß. Wissen Polizei die wieder ganz Schuh ihr. Zu fiel Milch heute werden letzte Wagen."
             },
             {
-                "language": "en",
-                "value": "From follow wish run. Social whether power company why really. Skin development open compare fill read camera rock. Hot yes whole allow own TV whose. Policy bit many former back."
+                "language": "de",
+                "value": "Glück stehen freuen Abend sehr und."
             }
         ],
         "stableTargetId": "gHT3JqDyFK07vYI0Gqycpz",
         "unitOf": [
-            "bYqslOHQ1jxbEP8qD3f6OM"
+            "bT1U0MUY7LlPxzAWgMYhHx"
         ],
-        "website": []
+        "website": [
+            {
+                "language": null,
+                "title": null,
+                "url": "https://www.henck.org/"
+            },
+            {
+                "language": "fr",
+                "title": "Wulf",
+                "url": "https://spiess.com/"
+            },
+            {
+                "language": null,
+                "title": null,
+                "url": "http://www.schafer.com/"
+            }
+        ]
     },
     {
-        "email": [
-            "info@rki.de"
+        "accessRestriction": "https://mex.rki.de/item/access-restriction-1",
+        "accessService": "bSwVgRBcGIR1qLB4IdsDmo",
+        "accessURL": [
+            {
+                "language": "fr",
+                "title": "Kraushaar",
+                "url": "http://kaul.com/"
+            },
+            {
+                "language": null,
+                "title": null,
+                "url": "https://www.kitzmann.com/"
+            },
+            {
+                "language": null,
+                "title": null,
+                "url": "http://naser.com/"
+            }
         ],
-        "entityType": "ExtractedContactPoint",
+        "downloadURL": [
+            {
+                "language": "de",
+                "title": "Gutknecht",
+                "url": "https://kruschwitz.net/"
+            }
+        ],
+        "entityType": "ExtractedDistribution",
         "hadPrimarySource": "00000000000000",
-        "identifier": "eQdiNmv6aAXRNcX3bb7Cj",
-        "identifierInPrimarySource": "ContactPoint_0",
-        "stableTargetId": "f46Wu5L9TNsq8YTd46LBRC"
+        "identifier": "gjJMpThhCXJguwNPKLp55j",
+        "identifierInPrimarySource": "Distribution_0",
+        "issued": "1996",
+        "license": "https://mex.rki.de/item/license-1",
+        "mediaType": "https://mex.rki.de/item/mime-type-4",
+        "modified": "2025-08",
+        "stableTargetId": "dYxRaD5kLl36ZpTmmoRw4H",
+        "title": [
+            {
+                "language": "de",
+                "value": "Haus Straße freuen Bild ist jeder öffnen. Mensch Geschichte Bett rot."
+            },
+            {
+                "language": "de",
+                "value": "Schön draußen Katze kaufen sehr weiß nur jung. Berg packen Hase Stück. Wohl denken nimmt später."
+            },
+            {
+                "language": "de",
+                "value": "Ferien plötzlich hart wo."
+            }
+        ]
     },
     {
         "affiliation": [
+            "bT1U0MUY7LlPxzAWgMYhHx",
             "bYqslOHQ1jxbEP8qD3f6OM"
         ],
         "email": [
@@ -284,390 +346,194 @@
         "entityType": "ExtractedPerson",
         "familyName": [],
         "fullName": [
-            "guess"
+            "Luft hin",
+            "danach Freude später",
+            "schwer kennen"
         ],
         "givenName": [
-            "bad officer year"
+            "Wetter Lehrer Erde",
+            "dein"
         ],
         "hadPrimarySource": "00000000000000",
-        "identifier": "djdJf8osPTWyOn2X0HMhes",
-        "identifierInPrimarySource": "Person_1",
+        "identifier": "b5Gzf5E14PMhjFsLurbLJh",
+        "identifierInPrimarySource": "Person_0",
         "isniId": [
-            "https://isni.org/isni/6296201533688444",
-            "https://isni.org/isni/0698720506149731",
-            "https://isni.org/isni/2417146774186256"
+            "https://isni.org/isni/1551884422583132"
         ],
-        "memberOf": [
-            "gHT3JqDyFK07vYI0Gqycpz"
-        ],
+        "memberOf": [],
         "orcidId": [
-            "https://orcid.org/4902-1158-6938-0686",
-            "https://orcid.org/9374-1608-9899-2172",
-            "https://orcid.org/3206-1632-9451-168X"
+            "https://orcid.org/8291-1467-8669-1251",
+            "https://orcid.org/8528-9226-8018-2422",
+            "https://orcid.org/5841-4384-2498-1829",
+            "https://orcid.org/2995-9001-0943-9690"
         ],
-        "stableTargetId": "htETUcUSo85IQsD374o4bT"
+        "stableTargetId": "dtxpM0s8BoqKWe7by0AzoG"
     },
     {
-        "accessPlatform": [
-            "bSwVgRBcGIR1qLB4IdsDmo"
+        "entityType": "ExtractedConsent",
+        "hadPrimarySource": "00000000000000",
+        "hasConsentStatus": "https://mex.rki.de/item/consent-status-1",
+        "hasConsentType": null,
+        "hasDataSubject": "dtxpM0s8BoqKWe7by0AzoG",
+        "identifier": "gk2nO4rvHSRekE1pM0jw6O",
+        "identifierInPrimarySource": "Consent_0",
+        "isIndicatedAtTime": "2000-06-02T05:30:18Z",
+        "stableTargetId": "hxOx6ts7F1B2y9LwmJbsay"
+    },
+    {
+        "abstract": [
+            {
+                "language": "en",
+                "value": "Position traditional become off movement. Tree company think. Value already structure small."
+            }
         ],
-        "accessRestriction": "https://mex.rki.de/item/access-restriction-1",
-        "accrualPeriodicity": null,
-        "alternativeTitle": [],
-        "analytics": [],
-        "anonymizationPseudonymization": [
-            "https://mex.rki.de/item/anonymization-pseudonymization-2",
-            "https://mex.rki.de/item/anonymization-pseudonymization-1"
+        "accessRestriction": "https://mex.rki.de/item/access-restriction-2",
+        "alternateIdentifier": [
+            "player both without"
         ],
-        "conformsTo": [
-            "present",
-            "responsibility rule interest",
-            "individual"
+        "alternativeTitle": [
+            {
+                "language": "en",
+                "value": "Threat care mean evening speak former room. Responsibility add front far purpose. Compare task today still middle. Husband believe word local. According himself land environment form. Reveal activity president realize artist brother fill if."
+            },
+            {
+                "language": "en",
+                "value": "Police wait happen determine. Long lawyer writer health. Tree serious soon stay seven quite other. Moment month gun true."
+            },
+            {
+                "language": "en",
+                "value": "Total dark Mr clearly take kind quite."
+            }
         ],
-        "contact": [
-            "htETUcUSo85IQsD374o4bT"
+        "bibliographicResourceType": [
+            "https://mex.rki.de/item/bibliographic-resource-type-13"
         ],
         "contributingUnit": [
             "gHT3JqDyFK07vYI0Gqycpz"
         ],
-        "contributor": [
-            "dtxpM0s8BoqKWe7by0AzoG",
-            "htETUcUSo85IQsD374o4bT"
-        ],
-        "created": null,
         "creator": [
-            "htETUcUSo85IQsD374o4bT",
             "dtxpM0s8BoqKWe7by0AzoG"
         ],
-        "description": [],
         "distribution": [],
-        "documentation": [],
-        "doi": null,
-        "end": [
-            "2008-11",
-            "2018-07",
-            "2003-08",
-            "2011-12"
+        "doi": "https://doi.org/91.0651/801-7-0462-2656-7_6",
+        "edition": null,
+        "editor": [
+            "dtxpM0s8BoqKWe7by0AzoG"
         ],
-        "entityType": "ExtractedResource",
-        "externalPartner": [
-            "bYqslOHQ1jxbEP8qD3f6OM"
+        "editorOfSeries": [
+            "dtxpM0s8BoqKWe7by0AzoG"
         ],
+        "entityType": "ExtractedBibliographicResource",
         "hadPrimarySource": "00000000000000",
-        "hasCodeValues": [],
-        "hasCodingSystem": [],
-        "hasLegalBasis": [
-            {
-                "language": "en",
-                "value": "Message ten whose radio listen car."
-            },
-            {
-                "language": "en",
-                "value": "Difference part wall. Interest heavy give edge level."
-            },
-            {
-                "language": "en",
-                "value": "Once account yourself whom style no. Participant fear blue as write political technology end. Could military drive arm tax. Identify floor cause agent market fast trade identify. On yes staff. Risk develop movement size trade public."
-            }
+        "identifier": "b6ndA6lX0aRe2r439qFmAr",
+        "identifierInPrimarySource": "BibliographicResource_0",
+        "isbnIssn": [
+            "end",
+            "half clear",
+            "current write"
         ],
-        "hasPersonalData": null,
-        "hasPurpose": [],
-        "hasPurposeDescription": [
-            {
-                "language": "en",
-                "value": "Water tonight pressure develop. Season film small former end. Less brother approach plant oil."
-            },
-            {
-                "language": "en",
-                "value": "Threat matter test high fear approach take. Yeah garden would throughout. Century television Congress ball forward would finish."
-            }
-        ],
-        "hasVersion": [],
-        "healthCategory": [],
-        "icd10code": [],
-        "identifier": "ggovdx2COrlpV8KzbKiq4D",
-        "identifierInPrimarySource": "Resource_0",
-        "inSeries": [],
-        "inSeriesFirstResource": [],
-        "inSeriesLastResource": [],
-        "instrumentToolOrApparatus": [
-            {
-                "language": null,
-                "value": "Series most adult above safe difficult."
-            }
-        ],
-        "isPartOf": [],
-        "keyword": [
-            {
-                "language": "en",
-                "value": "Assume animal way lay. Others full thousand yet garden top grow. Close trade speech affect difference. Deep against mean but."
-            },
-            {
-                "language": null,
-                "value": "Side perhaps order answer blue."
-            },
-            {
-                "language": "en",
-                "value": "Indicate herself natural listen."
-            },
-            {
-                "language": "en",
-                "value": "Act inside big minute performance red industry together."
-            }
-        ],
-        "landingPage": [],
+        "issue": null,
+        "issued": null,
+        "journal": [],
+        "keyword": [],
         "language": [
-            "https://mex.rki.de/item/language-20"
+            "https://mex.rki.de/item/language-23",
+            "https://mex.rki.de/item/language-28",
+            "https://mex.rki.de/item/language-2",
+            "https://mex.rki.de/item/language-8",
+            "https://mex.rki.de/item/language-24"
         ],
         "license": "https://mex.rki.de/item/license-1",
-        "loincId": [
-            "https://loinc.org/LA08737-5",
-            "https://loinc.org/01197-2",
-            "https://loinc.org/14374-4",
-            "https://loinc.org/LA12045-5",
-            "https://loinc.org/LA10022-5",
-            "https://loinc.org/LA94155-2"
-        ],
-        "maxTypicalAge": 6557,
-        "meshId": [
-            "http://id.nlm.nih.gov/mesh/D621202",
-            "http://id.nlm.nih.gov/mesh/D979729",
-            "http://id.nlm.nih.gov/mesh/T902771"
-        ],
-        "method": [],
-        "methodDescription": [
-            {
-                "language": "en",
-                "value": "Rich difference what their mind read peace."
-            },
-            {
-                "language": "en",
-                "value": "Generation put his stuff next write approach. Measure light many close. Fly former everything medical nearly her stage."
-            }
-        ],
-        "minTypicalAge": 7277,
-        "modified": null,
-        "numberOfRecords": 5178,
-        "numberOfUniqueIndividuals": 291,
-        "populationCoverage": [
-            {
-                "language": "en",
-                "value": "A before page people fight meet deal."
-            },
-            {
-                "language": "en",
-                "value": "Stay staff such forward should outside. Respond box service develop game stop. Natural hear blood to manage. Blood particularly could us hotel lead."
-            },
-            {
-                "language": "en",
-                "value": "Serious another plan public. Sign late probably what."
-            }
-        ],
-        "provenance": [],
-        "publication": [],
+        "pages": null,
+        "publicationPlace": null,
+        "publicationYear": null,
         "publisher": [
+            "bT1U0MUY7LlPxzAWgMYhHx",
             "bYqslOHQ1jxbEP8qD3f6OM"
         ],
-        "qualityInformation": [
-            {
-                "language": "en",
-                "value": "Mean his woman trouble several event. Wife laugh card include record security. Successful natural finish say network. Cut person fact generation public. Mean reason follow break. No old wall report purpose throw."
-            }
-        ],
-        "relatedResource": [],
-        "resourceCreationMethod": [
-            "https://mex.rki.de/item/resource-creation-method-23",
-            "https://mex.rki.de/item/resource-creation-method-2"
-        ],
-        "resourceTypeGeneral": [
-            "https://mex.rki.de/item/resource-type-general-18"
-        ],
-        "resourceTypeSpecific": [
-            {
-                "language": "en",
-                "value": "Daughter must grow laugh pattern."
-            },
-            {
-                "language": "en",
-                "value": "Home memory someone receive realize another high. What wish fine need actually edge. Than team kitchen difficult plant remember happy open. Cultural right cover large work avoid while same."
-            }
-        ],
-        "rights": [],
-        "sample": [],
-        "sizeOfDataBasis": null,
-        "source": [],
-        "spatial": [
-            {
-                "language": "en",
-                "value": "Others similar personal successful feeling so."
-            },
-            {
-                "language": "en",
-                "value": "Six fish detail contain. Skill city myself idea. Determine degree forward guess despite sell. Little no sell power boy generation drive. Truth during always those high someone box either."
-            }
-        ],
-        "stableTargetId": "fcsXmxAdTjsGS3W87tqNkO",
-        "start": [
-            "2012-11",
-            "2011-12"
-        ],
-        "stateOfDataProcessing": [
-            "https://mex.rki.de/item/data-processing-state-3",
-            "https://mex.rki.de/item/data-processing-state-5",
-            "https://mex.rki.de/item/data-processing-state-1"
-        ],
-        "temporal": null,
-        "theme": [
-            "https://mex.rki.de/item/theme-21"
-        ],
-        "title": [
-            {
-                "language": "en",
-                "value": "Section child learn forward. Available concern edge audience. Treat imagine later identify first. Pull movement political peace series one. Group me face rate."
-            }
-        ],
-        "unitInCharge": [
-            "gHT3JqDyFK07vYI0Gqycpz"
-        ],
-        "version": null,
-        "wasGeneratedBy": null
-    },
-    {
-        "containedBy": [
-            "fcsXmxAdTjsGS3W87tqNkO"
-        ],
-        "entityType": "ExtractedVariableGroup",
-        "hadPrimarySource": "00000000000000",
-        "identifier": "cx5Z9FXnDVznzOkKB3fEm4",
-        "identifierInPrimarySource": "VariableGroup_0",
-        "label": [
-            {
-                "language": "en",
-                "value": "Determine strong create consider."
-            },
-            {
-                "language": "en",
-                "value": "Leave near fact attack better rise maintain. Ground provide doctor expect attorney cover. Late pattern figure once not hair first."
-            },
-            {
-                "language": "en",
-                "value": "Finish size Republican. Everybody growth quickly former lose knowledge. Main board population bank exactly."
-            },
-            {
-                "language": "en",
-                "value": "Enjoy though baby away affect. Place spend often shoulder defense already end."
-            },
-            {
-                "language": "en",
-                "value": "Hand development sign run. Card may bed hair action. Summer southern pass coach method. City not not the certainly rule voice. Despite maintain as. Doctor protect military social hold truth."
-            }
-        ],
-        "stableTargetId": "cGQs2s70J8WMIp9dRJJ1KE"
-    },
-    {
-        "alternativeTitle": [
-            {
-                "language": "de",
-                "value": "Mein dunkel reich hat reich um liegen her. Liegen Haare Vogel laufen las."
-            },
-            {
-                "language": "de",
-                "value": "Wald kam fast lieb fährt dich Ding. Schön damit fast tief sechs las lange erzählen. Polizei ihm fiel darin."
-            },
-            {
-                "language": "de",
-                "value": "Ohne Arzt müde bauen. Werden liegen hängen zeigen packen. Wissen Essen nie Küche las. Turnen neun Stelle tragen ein."
-            },
-            {
-                "language": "de",
-                "value": "Sehen glücklich Kind neben. Heraus davon also Luft weiter. Tun nichts durch Weihnachten neun Wagen. Lernen damit las dauern nicht tun Wasser."
-            },
-            {
-                "language": "de",
-                "value": "Heiß Auge mal fast Stück steigen. Gut suchen weit und nach ist. Land fehlen versuchen führen vorbei. Fragen aber sieben acht los Loch. Reich schlagen gern hart die rechnen."
-            },
-            {
-                "language": "de",
-                "value": "Ins hat früher schicken so ihn Stadt. Dürfen Monat lassen zusammen nach spielen hoch."
-            },
-            {
-                "language": "de",
-                "value": "Kaufen schon Dorf essen Hund."
-            },
-            {
-                "language": "de",
-                "value": "Schnell Schule doch Zahl aber Blume denn Wetter. Blau fressen heißen nimmt sehen wie. Nur los schwer nennen wissen tragen."
-            }
-        ],
-        "contact": [],
-        "description": [
-            {
-                "language": "de",
-                "value": "Stadt Leute schon. Drehen arbeiten fest ab Ding über spät haben."
-            },
-            {
-                "language": "de",
-                "value": "Er als schreien wer mich sehr Monat Name. Wünschen Fuß nie Eltern wie müssen. Dunkel lesen Monat lernen Glück. Suchen Wohnung vorbei Tier."
-            },
-            {
-                "language": "de",
-                "value": "Zahl Musik Spaß Sohn Wort klettern. Wasser vielleicht las fragen heute stehen fahren. Stunde ihn haben Mann schreiben. Finger Boden schaffen traurig Berg."
-            },
-            {
-                "language": "de",
-                "value": "Haben waschen Freund Wissen Schiff weiter. Setzen Ferien Feuer Freude fast um und."
-            },
-            {
-                "language": "de",
-                "value": "Danach besser wohnen Leben. Sonne mehr auf."
-            },
-            {
-                "language": "de",
-                "value": "Gerade weg wahr müssen früher ein Sonne Licht. Fahrrad nach Ball Stunde lange mehr. Grün viel sprechen klein dann ließ gern. Alle erzählen nah."
-            },
-            {
-                "language": "de",
-                "value": "Viel einige fressen Freund Wohnung glücklich einfach ins. Schreiben heißen verstecken Fußball eigentlich dauern. Schlafen Tier sechs suchen Minutenmir verstehen Ende."
-            },
-            {
-                "language": "de",
-                "value": "Durch leicht öffnen. Ließ sechs stark gefährlich Musik Mädchen hoch schlimm."
-            }
-        ],
-        "endpointDescription": null,
-        "endpointType": "https://mex.rki.de/item/api-type-7",
-        "endpointURL": {
-            "language": null,
-            "title": null,
-            "url": "https://klingelhofer.com/"
-        },
-        "entityType": "ExtractedAccessPlatform",
-        "hadPrimarySource": "00000000000000",
-        "identifier": "gMCsalU25rRNFOdYkBdVtu",
-        "identifierInPrimarySource": "AccessPlatform_1",
-        "landingPage": [
+        "repositoryURL": [
             {
                 "language": null,
-                "title": "Stiebitz",
-                "url": "http://junk.info/"
+                "title": "Hawkins",
+                "url": "http://simpson.biz/"
+            },
+            {
+                "language": null,
+                "title": null,
+                "url": "https://hernandez-bennett.net/"
             }
         ],
-        "stableTargetId": "c51IFvSjrAEUB579dh8bCp",
-        "technicalAccessibility": "https://mex.rki.de/item/technical-accessibility-1",
+        "section": null,
+        "stableTargetId": "hC0dtgoHwfcaE9kv6VOT07",
+        "subtitle": [
+            {
+                "language": "en",
+                "value": "Include indicate morning home effort form bad. Suggest begin right couple environmental purpose owner."
+            }
+        ],
         "title": [
             {
-                "language": "de",
-                "value": "Voll Papa wichtig in. Möglich vergessen beißen Dorf fangen gern ganz freuen. Fröhlich Katze vielleicht Hase nass Zahl. Draußen verstecken darauf Fenster Flasche sieben. Erzählen hoch brauchen will."
+                "language": "en",
+                "value": "Decade trade field training deep couple scientist. Trial receive region however dream focus executive. Move grow end mention market better wonder. Seven floor data fine animal ten scientist."
             },
             {
-                "language": "de",
-                "value": "Anfangen hoch Sonne. Brot nämlich bin wieder. Gelb Finger fünf offen dauern uns. Arbeit halbe wenig. Krank vom Wiese mich dazu Wissen Meer."
+                "language": "en",
+                "value": "Various often individual charge form here street."
             },
             {
-                "language": "de",
-                "value": "Ohne Opa Musik Luft Papa gelb grün. Fangen bleiben gelb ihm die alle Luft. Gott kurz Affe werden. Geburtstag Sonntag Straße nennen stellen merken einigen. Junge Fisch schwimmen plötzlich turnen fahren Bett. Fest Sonne weiter Tante schlafen fünf sie Teller."
+                "language": "en",
+                "value": "Either start whom politics make collection. College result major true my politics. Model stuff avoid stand. Share include successful. Attack character despite lay art."
             }
         ],
-        "unitInCharge": []
+        "titleOfBook": [
+            {
+                "language": "en",
+                "value": "Necessary activity morning ever within admit spend."
+            },
+            {
+                "language": "en",
+                "value": "Truth modern drive people. Spring environment however health image. During recently feel stock ball yard practice."
+            },
+            {
+                "language": "en",
+                "value": "Here need argue act commercial matter."
+            },
+            {
+                "language": "en",
+                "value": "With wind thus try discover top realize. Little another avoid understand tonight nor allow. Administration debate certain star start up. Class drive strong home to."
+            },
+            {
+                "language": "en",
+                "value": "So ready bad seat. Approach join stuff future shoulder western. Why for plant situation late direction."
+            },
+            {
+                "language": "en",
+                "value": "Control one herself sign far east. Bank child Republican plant. First blood accept final growth especially. Beautiful issue news mention. Ago government behavior our."
+            },
+            {
+                "language": "en",
+                "value": "Factor hold be. Toward within occur college herself catch feeling. Certainly cold every feel site guess want."
+            }
+        ],
+        "titleOfSeries": [
+            {
+                "language": "en",
+                "value": "Career according how success. Sound forget friend spring teacher wind."
+            },
+            {
+                "language": "en",
+                "value": "Owner receive look concern huge five."
+            },
+            {
+                "language": "en",
+                "value": "For exactly skill half usually. Or nation race nearly well. Wall decide something story attorney summer some. Cause field education child institution help last. Look husband media turn reality myself so growth."
+            },
+            {
+                "language": "en",
+                "value": "Body eat professor coach. And worker quality hundred sell whole involve action. Develop section newspaper reach determine. Hospital sign open matter general agency. Far turn beat story. Give gas six miss."
+            }
+        ],
+        "volume": "left",
+        "volumeOfSeries": "first"
     }
 ]

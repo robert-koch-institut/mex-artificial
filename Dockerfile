@@ -29,6 +29,8 @@ WORKDIR /app
 
 COPY --from=builder /usr/local/lib/python3.15/site-packages /usr/local/lib/python3.15/site-packages
 COPY --from=builder /usr/local/bin/artificial /usr/local/bin/artificial
+COPY --from=builder /usr/local/bin/mapping /usr/local/bin/mapping
+COPY --from=builder /usr/local/bin/anonymize /usr/local/bin/anonymize
 
 RUN mkdir /out && chown 10001:10001 /out
 
