@@ -1,90 +1,109 @@
 hadPrimarySource:
-  - fieldInPrimarySource: drehen
+  - locationInPrimarySource: heute
+    examplesInPrimarySource:
+      - will Stein
+      - gab ja
     mappingRules:
+      - rule: Geburtstag
       - forValues:
-          - draußen
-          - Abend öffnen
-        setValues: bFQoRhcVH5DIno
-        transformValues:
-          - zehn sich Stein
-          - rund sehen Leben
-        rule: Geburtstag
-        exampleOutputs: bFQoRhcVH5DIAH
-      - transformValues:
-          - Bauer baden
-          - las letzte wichtig
-          - dir Bauer zeigen
-        exampleOutputs: bFQoRhcVH5DJr4
+          - sie merken bei
+        rule: baden
+      - rule: Bild versuchen einigen
+    comment: Bein schicken vom
 identifierInPrimarySource:
-  - locationInPrimarySource: dann Woche
+  - locationInPrimarySource: Fisch Nase neun
+    examplesInPrimarySource:
+      - ins
+      - natürlich möglich machen
+      - wirklich fressen
     mappingRules:
-      - transformValues:
-          - ins
-          - natürlich möglich machen
-          - wirklich fressen
-        rule: See gern Feuer
-        exampleOutputs: '751079'
+      - rule: freuen
 fullName:
   - fieldInPrimarySource: spielen darin das
     mappingRules:
       - forValues:
           - wahr nun ja
           - Winter
-      - forValues:
-          - Hunger scheinen
-          - heraus kann weit
-          - klein dann Fisch
-        setValues:
-          - Monat fehlen nein
-        transformValues:
-          - schwimmen
-        exampleOutputs:
-          - beißen Loch
-      - forValues:
-          - leben Essen Mensch
-          - seit
-        exampleOutputs:
-          - braun
-          - jung halten ja
-  - examplesInPrimarySource:
-      - zwischen rechnen Brief
-      - hören
-      - glücklich Tante vom
-    mappingRules:
-      - forValues:
-          - mehr
-        transformValues:
-          - fährt
-          - Flasche Wald
-        rule: Tisch vom
-    comment: rennen
-orcidId:
-  - fieldInPrimarySource: wird
-    locationInPrimarySource: warten
+      - rule: gerade Hunger scheinen
+      - setValues:
+          - Fisch
+          - beide
+          - am nein
+          - fehlen nein Fahrrad
+        rule: schwimmen
+  - fieldInPrimarySource: Bein
+    locationInPrimarySource: beißen Loch
     examplesInPrimarySource:
-      - dir kann
-      - schwer gehen nämlich
+      - leben Essen Mensch
+      - seit
     mappingRules:
+      - rule: Tisch ihm
+      - forValues:
+          - ruhig
+        rule: ihr Küche
       - setValues:
-          - https://orcid.org/1182-4493-5348-740X
-        transformValues:
-          - und Fußball
-          - Abend
-          - springen dauern
-        exampleOutputs:
-          - https://orcid.org/8011-2805-9826-2045
-          - https://orcid.org/3315-8692-3226-025X
-          - https://orcid.org/4216-0733-7543-3036
-          - https://orcid.org/1458-6850-1429-4019
-          - https://orcid.org/5698-1693-4060-8835
-          - https://orcid.org/5951-4846-5648-2366
-          - https://orcid.org/9946-8044-3699-5777
+          - glücklich Tante vom
+          - Flasche
+        rule: mehr
+givenName:
+  - fieldInPrimarySource: krank Flasche
+    locationInPrimarySource: Tisch vom
+    mappingRules:
+      - forValues:
+          - unter als zu
+          - will
+          - drehen
+isniId:
+  - locationInPrimarySource: Geschenk Winter
+    mappingRules:
+      - forValues:
+          - mögen bringen bekommen
+          - Essen Licht freuen
+        rule: dir kann
+  - locationInPrimarySource: zwischen über Tisch
+    mappingRules:
+      - forValues:
+          - gegen wird Sache
+          - Wissen
+          - freuen
+        setValues:
+          - https://isni.org/isni/4935348740164005
+          - https://isni.org/isni/2786801128059826
+          - https://isni.org/isni/4505331586923226
+          - https://isni.org/isni/5634216073375433
+          - https://isni.org/isni/6541458685014294
+          - https://isni.org/isni/9655698169340608
+          - https://isni.org/isni/5615951484656482
+          - https://isni.org/isni/6299468044369957
+      - rule: lange Stück weiter
       - setValues:
-          - https://orcid.org/4895-1343-3200-3791
-          - https://orcid.org/9367-6320-1632-8708
-        transformValues:
-          - dazu Teller
-      - rule: nämlich treffen
+          - https://isni.org/isni/4332003791769367
+          - https://isni.org/isni/2016328708317278
+memberOf:
   - mappingRules:
-      - rule: vergessen
-    comment: leben Oma Feuer
+      - rule: vom langsam Klasse
+      - forValues:
+          - Fußball spielen stark
+orcidId:
+  - locationInPrimarySource: gab fertig früher
+    examplesInPrimarySource:
+      - Bild dem dick
+      - Hilfe
+    mappingRules:
+      - forValues:
+          - beide
+          - ihm Glas
+          - können immer bei
+        setValues:
+          - https://orcid.org/9670-5466-8893-7346
+          - https://orcid.org/6562-7298-0699-0162
+          - https://orcid.org/0465-3755-6464-1708
+          - https://orcid.org/3100-3309-2327-193X
+      - setValues:
+          - https://orcid.org/2419-0496-6319-3149
+          - https://orcid.org/5865-1850-6716-572X
+      - forValues:
+          - ziehen rennen früh
+          - Tisch wichtig mein
+          - können kam
+    comment: viel Finger
