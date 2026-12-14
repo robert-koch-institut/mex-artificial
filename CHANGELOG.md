@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changes
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [4.0.0] - 2026-12-14
+
+### Added
+
 - `mapping` entrypoint to generate an artificial mapping YAML for a given stem type
 - `anonymize` entrypoint to anonymize mapping and filter YAML files or folders:
   comments are dropped, `setValues` are replaced with dummy values of the same type
@@ -28,8 +42,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `PrimarySource` and `ResourceSeries` to the generated items
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 
-### Deprecated
-
 ### Removed
 
 - BREAKING: removed `mex.artificial.main.main` and renamed
@@ -39,8 +51,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - stop generating invalid values for fields with a pattern but without examples
-
-### Security
 
 ## [3.2.1] - 2026-11-30
 
