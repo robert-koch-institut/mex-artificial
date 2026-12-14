@@ -38,7 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- fix linting errors and update according to mex-common updates
 - stop generating invalid values for fields with a pattern but without examples
 
 ### Security
@@ -64,7 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- update dependency to mex-common with model v5.2
+- update dependency to mex-common with model 5.2
 
 ### Fixed
 
