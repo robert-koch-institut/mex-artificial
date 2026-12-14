@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - update to mex-model 5.3
 - derive default models from mex-common, adding `Consent`, `Location`,
   `PrimarySource` and `ResourceSeries` to the generated items
+- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 
 ### Deprecated
 
