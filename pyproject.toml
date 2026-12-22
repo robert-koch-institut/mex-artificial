@@ -11,8 +11,9 @@ dependencies = [
     "annotated-types>=0.8",
     "faker>=40,<41",
     "mex-common>=4",
-    "pydantic>=2",
-    "rich>=15",
+    "mex-model>=5",
+    "pydantic>=2,<3",
+    "rich>=15,<16",
     "ruamel-yaml>=0.19",
     "typer>=0.29",
 ]
